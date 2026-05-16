@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, My Love! 🎂</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink: #ff85a2;
+            --dark-pink: #f75c7e;
+            --bear-brown: #bc8253;
+            --bear-dark: #966036;
+            --bear-belly: #ecc7a7;
+            --bg: #fff0f3;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--bg);
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 2000px;
+            user-select: none;
+        }
+
+        /* --- 1. SLEEK 2D GIFT BOX SCREEN --- */
+        #gift-container {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, #ffe5ec, #ff85a2);
+            z-index: 2000;
+            transition: opacity 0.8s ease-out, visibility 0.8s;
+        }
+
+        .intro-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: white;
+            text-shadow: 0 6px 18px rgba(247, 92, 126, 0.6);
+            margin-bottom: 50px;
+            text-align: center;
+            animation: textFloat 3s ease-in-out infinite alternate;
+        }
+
+        /* Elegant 2D Gift Structure */
+        .gift-2d {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            background: #ff4d6d;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(214, 40, 74, 0.3);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .gift-2d:hover {
+            transform: scale(1.05);
+        }
+
+        /* 2D Ribbon Accents */
+        .ribbon-v {
+            position: absolute;
+            left: 85px; width: 30px; height: 100%;
+            background: #fff;
+            border-radius: 4px;
+        }
+        .ribbon-h {
+            position: absolute;
+            top: 85px; height: 30px; width: 100%;
+            background: #fff;
+            border-radius: 4px;
+        }
+
+        /* 2D Decorative Bow Loops */
+        .bow-2d-l, .bow-2d-r {
+            position: absolute;
+            width: 55px;
+            height: 40px;
+            border: 8px solid #fff;
+            border-radius: 50%;
+            top: -28px;
+        }
+        .bow-2d-l { left: 45px; transform: rotate(-30deg); }
+        .bow-2d-r { right: 45px; transform: rotate(30deg); }
+
+        @keyframes textFloat {
+            from { transform: translateY(0); } to { transform: translateY(-12px); }
+        }
+
+        /* --- 2. MAIN CELEBRATION STAGE --- */
+        #main-stage {
+            display: none;
+            width: 100%;
+            height: 100%;
+            position: relative;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, #ffffff 20%, #ffccd5 100%);
+            opacity: 0;
+            transition: opacity 1s ease-in;
+        }
+
+        /* --- 3. TWO-WAY DRAG 3D NOTEBOOK SYSTEM --- */
+        .notebook-wrapper {
+            position: relative;
+            width: 520px;
+            height: 600px;
+            transform-style: preserve-3d;
+            transform: rotateX(8deg) rotateY(-4deg);
+            z-index: 10;
+        }
+
+        .notebook-spine {
+            position: absolute;
+            left: -15px; top: -5px; width: 30px; height: 610px;
+            background: linear-gradient(to right, #7209b7, #b5179e, #7209b7);
+            border-radius: 5px 0 0 5px;
+            transform: translateZ(-15px);
+            box-shadow: -5px 10px 20px rgba(0,0,0,0.15);
+        }
+
+        .book-page-stack {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+        }
+
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0; left: 0;
+            background: linear-gradient(to right, #fffdfa 93%, #f2eae1 100%);
+            transform-origin: left center;
+            transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+            transform-style: preserve-3d;
+            padding: 50px 50px 140px 50px; /* Enhanced bottom padding to comfortably secure text layout above bottom corners */
+            border-radius: 0 16px 16px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            backface-visibility: hidden;
+            cursor: grab;
+            box-shadow: 4px 5px 15px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+        .page:active { cursor: grabbing; }
+
+        .page-back {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to left, #fffcf7 93%, #ebdcd0 100%);
+            transform: rotateY(180deg);
+            backface-visibility: hidden;
+            border-radius: 16px 0 0 16px;
+        }
+
+        .page.flipped {
+            transform: rotateY(-180deg);
+        }
+
+        /* Cover Page Styling */
+        .cover-page {
+            background: linear-gradient(135deg, #7209b7 0%, #f72585 100%) !important;
+            border: 2px solid #f72585;
+            padding-bottom: 50px; /* Standardize layout metrics */
+        }
+        .cover-page h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #fee440;
+            font-size: 3.8rem;
+            text-shadow: 2px 4px 10px rgba(0,0,0,0.25);
+            margin-bottom: 20px;
+        }
+        .cover-page p {
+            color: white !important;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .page h2 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--dark-pink);
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+        .page p {
+            font-size: 1.2rem;
+            color: #4a4a4a;
+            line-height: 1.7;
+            font-weight: 500;
+        }
+
+        .final-page {
+            background: linear-gradient(135deg, var(--dark-pink) 0%, #ff4d6d 100%) !important;
+        }
+        .final-page h2, .final-page p { color: white !important; }
+
+
+        /* --- 4. MINI SCALE 3D TEDDY BEARS (PLACED PRECISELY IN CORNERS) --- */
+        .teddy-wrapper {
+            position: absolute;
+            bottom: 15px; /* Aligned nicely inside notebook limits */
+            z-index: 500; /* Pushes layout depth strictly ahead of book content */
+            transform: scale(0.65) translateZ(30px); /* Downscaled safely to preserve text layout paths */
+            transform-origin: bottom center;
+        }
+        .bear-left-corner { left: 15px; }
+        .bear-right-corner { right: 15px; }
+
+        .teddy-3d {
+            width: 100px;
+            height: 150px;
+            transform-style: preserve-3d;
+            position: relative;
+        }
+
+        .t-head {
+            position: absolute; width: 76px; height: 68px;
+            background: var(--bear-brown); border-radius: 50%;
+            left: 12px; top: 0; z-index: 5;
+            box-shadow: inset -3px -3px 10px rgba(0,0,0,0.15);
+        }
+        .t-ear { position: absolute; width: 24px; height: 24px; background: var(--bear-brown); border-radius: 50%; top: -4px; }
+        .t-ear.l { left: 0; } .t-ear.r { right: 0; }
+        .t-ear::after { content: ''; position: absolute; width: 12px; height: 12px; background: #e8a574; border-radius: 50%; top: 6px; left: 6px; }
+
+        .t-muzzle {
+            position: absolute; width: 30px; height: 22px; background: var(--bear-belly);
+            border-radius: 50%; bottom: 8px; left: 23px; transform: translateZ(6px);
+        }
+        .t-nose { position: absolute; width: 10px; height: 6px; background: #2b1810; border-radius: 50%; top: 4px; left: 10px; }
+        
+        .t-eye { position: absolute; width: 6px; height: 6px; background: #222; border-radius: 50%; top: 24px; }
+        .t-eye.l { left: 20px; } .t-eye.r { right: 20px; }
+
+        .t-body {
+            position: absolute; width: 92px; height: 92px;
+            background: var(--bear-brown); border-radius: 50% 50% 46% 46%;
+            left: 4px; top: 55px; z-index: 3;
+            box-shadow: inset -5px -5px 12px rgba(0,0,0,0.15);
+        }
+        .t-belly {
+            position: absolute; width: 56px; height: 64px; background: var(--bear-belly);
+            border-radius: 50%; top: 12px; left: 18px; transform: translateZ(5px);
+        }
+
+        .t-arm {
+            position: absolute; width: 22px; height: 50px;
+            background: var(--bear-dark); border-radius: 12px;
+            transform-origin: top center; z-index: 4;
+        }
+        .t-arm.l { left: -10px; top: 65px; animation: bearArmWaveL 0.5s infinite alternate ease-in-out; }
+        .t-arm.r { right: -10px; top: 65px; animation: bearArmWaveR 0.5s infinite alternate ease-in-out; }
+
+        .t-leg {
+            position: absolute; width: 26px; height: 40px;
+            background: var(--bear-dark); border-radius: 10px;
+            bottom: -28px; transform-origin: top center; z-index: 2;
+        }
+        .t-leg.l { left: 16px; animation: bearLegDanceL 0.5s infinite alternate ease-in-out; }
+        .t-leg.r { right: 16px; animation: bearLegDanceR 0.5s infinite alternate ease-in-out; }
+
+        /* Animation loop updates */
+        .bear-left-corner { animation: bearMiniRock 0.5s infinite alternate ease-in-out; }
+        .bear-right-corner { animation: bearMiniRock 0.5s infinite alternate ease-in-out 0.25s; }
+
+        @keyframes bearMiniRock {
+            0% { transform: scale(0.65) translateY(0) rotate(3deg) translateZ(30px); }
+            100% { transform: scale(0.65) translateY(-8px) rotate(-3deg) translateZ(30px); }
+        }
+        @keyframes bearArmWaveL { 0% { transform: rotate(15deg); } 100% { transform: rotate(85deg); } }
+        @keyframes bearArmWaveR { 0% { transform: rotate(-15deg); } 100% { transform: rotate(-85deg); } }
+        @keyframes bearLegDanceL { 0% { transform: rotate(10deg); } 100% { transform: rotate(-15deg); } }
+        @keyframes bearLegDanceR { 0% { transform: rotate(-10deg); } 100% { transform: rotate(15deg); } }
+
+        /* --- MINI BALLOON RIG --- */
+        .balloon-rig {
+            position: absolute; top: -110px; left: 30px;
+            transform-style: preserve-3d;
+            animation: balloonSway 3s infinite alternate ease-in-out;
+        }
+        .cluster-balloon {
+            position: absolute; width: 38px; height: 48px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            box-shadow: inset -4px -4px 12px rgba(0,0,0,0.15);
+        }
+        .cluster-balloon::after {
+            content: ''; position: absolute; width: 1.5px; height: 85px;
+            background: rgba(0,0,0,0.12); bottom: -85px; left: 19px;
+        }
+        .cl1 { background: #ff3366; transform: rotate(12deg); }
+        .cl2 { background: #33ccff; transform: translateX(22px) translateY(-10px) rotate(-8deg); }
+        .cl3 { background: #ffcc00; transform: translateX(-18px) translateY(-14px) rotate(4deg); }
+
+        @keyframes balloonSway {
+            0% { transform: rotate(-3deg) translateY(0); }
+            100% { transform: rotate(4deg) translateY(-6px); }
+        }
+
+        .heart-float {
+            position: fixed; color: var(--pink); font-size: 22px;
+            pointer-events: none; z-index: 1;
+            animation: flyUp 6s linear forwards;
+        }
+        @keyframes flyUp {
+            0% { transform: translateY(105vh) scale(0.4); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. FLAT 2D GIFT BOX SCREEN -->
+    <div id="gift-container">
+        <h1 class="intro-title">A Special Surprise Baby... ✨</h1>
+        <div class="gift-2d" id="giftBox2D" onclick="popGift2D()">
+            <div class="ribbon-v"></div>
+            <div class="ribbon-h"></div>
+            <div class="bow-2d-l"></div>
+            <div class="bow-2d-r"></div>
+        </div>
+    </div>
+
+    <!-- 2. MAIN INTERACTIVE CELEBRATION STAGE -->
+    <div id="main-stage">
+        
+        <!-- TWO-WAY INTERACTIVE DRAG NOTEBOOK WITH COVER -->
+        <div class="notebook-wrapper">
+            <div class="notebook-spine"></div>
+            <div class="book-page-stack" id="bookStack">
+                
+                <!-- Page 4 (Deepest Core Page) -->
+                <div class="page final-page" style="z-index: 1;">
+                    <h2>Happy Birthday! 🎂</h2>
+                    <p>To my favorite person ever. You deserve all the beauty, laughter, and joy this world can offer. Forever & Always! ❤️</p>
+                    <div style="font-size: 3.5rem; margin-top: 20px; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.15));"></div>
+                </div>
+
+                <!-- Page 3 -->
+                <div class="page" style="z-index: 2;">
+                    <div class="page-back"></div>
+                    <h2>My Promise</h2>
+                    <p>I promise to always be your biggest fan, the hand you hold in the dark, and the one who makes you laugh loudest.</p>
+                    <p style="margin-top: 40px; font-weight: bold; color: var(--pink); font-size: 0.9rem;">↔ Drag Left / Right ↔</p>
+                </div>
+
+                <!-- Page 2 -->
+                <div class="page" style="z-index: 3;">
+                    <div class="page-back"></div>
+                    <h2>Why I Love You</h2>
+                    <p>It's your beautiful laugh, your kindness, and the effortless way you turn completely normal days into life's greatest celebrations.</p>
+                    <p style="margin-top: 40px; font-weight: bold; color: var(--pink); font-size: 0.9rem;">↔ Drag Left / Right ↔</p>
+                </div>
+
+                <!-- Page 1 (Front Story Opener Page) -->
+                <div class="page" style="z-index: 4;">
+                    <div class="page-back"></div>
+                    <h2>Hey Cutie</h2>
+                    <p>You are the LOML and I love you bhot bhot bhot saara terse bhot zyaadaa...</p>
+                    <p style="margin-top: 50px; font-weight: bold; color: var(--dark-pink); font-size: 1rem;">↔ SLIDE LEFT TO FLIP ↔</p>
+                </div>
+
+                <!-- COVER PAGE (Top Front Hardcover) -->
+                <div class="page cover-page" style="z-index: 5;">
+                    <div class="page-back"></div>
+                    <h1>My Baby Turns 21 yayyyyyy!!</h1>
+                    <div style="font-size: 4rem; margin: 20px 0;">📖✨</div>
+                    <p>DRAG LEFT TO OPEN</p>
+                </div>
+
+            </div>
+
+            <!-- MINI TEDDY PLACED IN THE CORNER OF THE NOTEBOOK (BOTTOM LEFT) -->
+            <div class="teddy-wrapper bear-left-corner">
+                <div class="teddy-3d">
+                    <div class="t-head">
+                        <div class="t-ear l"></div><div class="t-ear r"></div>
+                        <div class="t-eye l"></div><div class="t-eye r"></div>
+                        <div class="t-muzzle"><div class="t-nose"></div></div>
+                    </div>
+                    <div class="t-body"><div class="t-belly"></div></div>
+                    <div class="t-arm l"></div><div class="t-arm r"></div>
+                    <div class="t-leg l"></div><div class="t-leg r"></div>
+                </div>
+            </div>
+
+            <!-- MINI TEDDY PLACED IN THE CORNER OF THE NOTEBOOK WITH BALLOONS (BOTTOM RIGHT) -->
+            <div class="teddy-wrapper bear-right-corner">
+                <div class="teddy-3d">
+                    <div class="balloon-rig">
+                        <div class="cluster-balloon cl1"></div>
+                        <div class="cluster-balloon cl2"></div>
+                        <div class="cluster-balloon cl3"></div>
+                    </div>
+                    <div class="t-head">
+                        <div class="t-ear l"></div><div class="t-ear r"></div>
+                        <div class="t-eye l"></div><div class="t-eye r"></div>
+                        <div class="t-muzzle"><div class="t-nose"></div></div>
+                    </div>
+                    <div class="t-body"><div class="t-belly"></div></div>
+                    <div class="t-arm l"></div>
+                    <div class="t-arm r" style="animation: bearArmWaveR 0.25s infinite alternate ease-in-out;"></div>
+                    <div class="t-leg l"></div><div class="t-leg r"></div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- UTILITY SCRIPTS FOR INTERACTIVE DRAGGING -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        function popGift2D() {
+            const giftBox = document.getElementById('giftBox2D');
+            
+            // Clean 2D separation collapse effect
+            giftBox.style.transition = "transform 0.4s ease-out, opacity 0.4s";
+            giftBox.style.transform = "scale(1.4) translateY(-40px)";
+            giftBox.style.opacity = "0";
+
+            confetti({
+                particleCount: 220,
+                spread: 90,
+                origin: { y: 0.65 },
+                colors: ['#ff4d6d', '#ff85a2', '#ffe5ec']
+            });
+
+            setTimeout(() => {
+                const container = document.getElementById('gift-container');
+                container.style.opacity = '0';
+                setTimeout(() => {
+                    container.style.display = 'none';
+                    const stage = document.getElementById('main-stage');
+                    stage.style.display = 'flex';
+                    setTimeout(() => {
+                        stage.style.opacity = '1';
+                        initAtmosphere();
+                    }, 50);
+                }, 800);
+            }, 400);
+        }
+
+        // --- TWO-WAY DRAG / SWIPE BOOK FLIPPING CONTROLLER ---
+        let startX = 0;
+        let isDragging = false;
+        const bookStack = document.getElementById('bookStack');
+        
+        let dynamicPages = Array.from(document.querySelectorAll('.page')).filter(p => !p.classList.contains('final-page'));
+        dynamicPages.sort((a, b) => b.style.zIndex - a.style.zIndex); 
+        
+        let currentTrackIndex = 0;
+
+        function dragStart(e) {
+            isDragging = true;
+            startX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
+        }
+
+        function dragMove(e) {
+            if (!isDragging) return;
+            let currentX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
+            let diffX = startX - currentX;
+
+            // DRAG LEFT: Turn Page Forward
+            if (diffX > 60) {
+                isDragging = false; 
+                flipForward();
+            }
+            // DRAG RIGHT: Turn Page Backward
+            if (diffX < -60) {
+                isDragging = false;
+                flipBackward();
+            }
+        }
+
+        function dragEnd() {
+            isDragging = false;
+        }
+
+        function flipForward() {
+            if (currentTrackIndex >= dynamicPages.length) return;
+            
+            dynamicPages[currentTrackIndex].classList.add('flipped');
+            currentTrackIndex++;
+
+            if (currentTrackIndex === dynamicPages.length) {
+                setTimeout(() => {
+                    confetti({ particleCount: 160, spread: 100 });
+                }, 400);
+            }
+        }
+
+        function flipBackward() {
+            if (currentTrackIndex <= 0) return;
+            
+            currentTrackIndex--;
+            dynamicPages[currentTrackIndex].classList.remove('flipped');
+        }
+
+        // Event Listeners bind
+        bookStack.addEventListener('mousedown', dragStart);
+        document.addEventListener('mousemove', dragMove);
+        document.addEventListener('mouseup', dragEnd);
+
+        bookStack.addEventListener('touchstart', dragStart);
+        document.addEventListener('touchmove', dragMove);
+        document.addEventListener('touchend', dragEnd);
+
+
+        // Particle Floating Ambience
+        function initAtmosphere() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-float');
+                heart.innerHTML = ['❤️','🌸'][Math.floor(Math.random() * 4)];
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+                document.body.appendChild(heart);
+
+                setTimeout(() => heart.remove(), 6000);
+            }, 450);
+        }
+    </script>
+</body>
+</html>
